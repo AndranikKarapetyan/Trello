@@ -1,0 +1,67 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: trello_app
+    restart: unless-stopped
+    working_dir: /var/www
+    volumes:
+      - ./src:/var/www
+    networks:
+      - trello_network
+    depends_on:
+      - db
+
+  nginx:
+    image: nginx:alpine
+    container_name: trello_nginx
+    restart: unless-stopped
+    ports:
+      - "8088:80"
+    volumes:
+      - ./src:/var/www
+      - ./docker/nginx/conf.d:/etc/nginx/conf.d
+    networks:
+      - trello_network
+    depends_on:
+      - app
+
+  db:
+    image: mysql:8.0
+    container_name: trello_db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: trello
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: trello_user
+      MYSQL_PASSWORD: trello_password
+    ports:
+      - "3308:3306"
+    volumes:
+      - trello_db_data:/var/lib/mysql
+    networks:
+      - trello_network
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: trello_phpmyadmin
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      MYSQL_ROOT_PASSWORD: root
+    networks:
+      - trello_network
+    depends_on:
+      - db
+
+networks:
+  trello_network:
+    driver: bridge
+
+volumes:
+  trello_db_data:
