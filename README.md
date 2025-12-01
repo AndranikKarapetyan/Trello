@@ -1,51 +1,51 @@
 # Trello Clone - Laravel
 
-Une application clone de Trello construite avec Laravel 11, Docker, et TailwindCSS.
+A Trello clone application built with Laravel 11, Docker, and TailwindCSS.
 
-## 🚀 Fonctionnalités
+## 🚀 Features
 
-- **Boards** : Créer, modifier et supprimer des tableaux
-- **Listes** : Ajouter des listes à chaque board
-- **Cartes** : Créer des cartes avec titre, description, couleur et date limite
-- **Drag & Drop** : Déplacer les cartes entre les listes avec SortableJS
-- **Interface responsive** : Design moderne avec TailwindCSS
+- **Boards**: Create, edit, and delete boards
+- **Lists**: Add lists to each board
+- **Cards**: Create cards with title, description, color, and due date
+- **Drag & Drop**: Move cards between lists with SortableJS
+- **Responsive Interface**: Modern design with TailwindCSS
 
-## 📋 Prérequis
+## 📋 Prerequisites
 
-- Docker et Docker Compose
+- Docker and Docker Compose
 - Git
 
 ## 🛠️ Installation
 
-1. **Cloner le projet** (si applicable)
+1. **Clone the project** (if applicable)
    ```bash
    cd trello
    ```
 
-2. **Démarrer les conteneurs Docker**
+2. **Start Docker containers**
    ```bash
    docker-compose up -d
    ```
 
-3. **Exécuter les migrations**
+3. **Run migrations**
    ```bash
    docker-compose exec app php artisan migrate
    ```
 
-4. **Charger les données de démonstration** (optionnel)
+4. **Load demo data** (optional)
    ```bash
    docker-compose exec app php artisan db:seed
    ```
 
-5. **Accéder à l'application**
-   - Application : [http://localhost:8088](http://localhost:8088)
-   - PhpMyAdmin : [http://localhost:8081](http://localhost:8081)
+5. **Access the application**
+   - Application: [http://localhost:8088](http://localhost:8088)
+   - PhpMyAdmin: [http://localhost:8081](http://localhost:8081)
 
 ## 🏗️ Architecture
 
-### Stack Technique
+### Tech Stack
 
-| Composant | Version |
+| Component | Version |
 |-----------|---------|
 | PHP | 8.2 |
 | Laravel | 11.x |
@@ -54,7 +54,7 @@ Une application clone de Trello construite avec Laravel 11, Docker, et TailwindC
 | TailwindCSS | 3.x (CDN) |
 | SortableJS | 1.15 |
 
-### Structure du Projet
+### Project Structure
 
 ```
 trello/
@@ -89,51 +89,51 @@ trello/
                 └── edit.blade.php
 ```
 
-### Modèles de Données
+### Data Models
 
-- **Board** : Tableau contenant des listes
+- **Board**: Board containing lists
   - name, description, color
 
-- **BoardList** : Liste appartenant à un board
+- **BoardList**: List belonging to a board
   - board_id, name, position
 
-- **Card** : Carte appartenant à une liste
+- **Card**: Card belonging to a list
   - board_list_id, title, description, position, color, due_date
 
-## 🔧 Commandes Utiles
+## 🔧 Useful Commands
 
 ```bash
-# Démarrer les conteneurs
+# Start containers
 docker-compose up -d
 
-# Arrêter les conteneurs
+# Stop containers
 docker-compose down
 
-# Voir les logs
+# View logs
 docker-compose logs -f
 
-# Exécuter les migrations
+# Run migrations
 docker-compose exec app php artisan migrate
 
-# Réinitialiser la base de données
+# Reset database
 docker-compose exec app php artisan migrate:fresh --seed
 
-# Vider le cache
+# Clear cache
 docker-compose exec app php artisan cache:clear
 docker-compose exec app php artisan config:clear
 
-# Accéder au conteneur PHP
+# Access PHP container
 docker-compose exec app bash
 ```
 
-## 🔐 Configuration Base de Données
+## 🔐 Database Configuration
 
-Les credentials par défaut :
-- **Host** : db (depuis les conteneurs) / localhost:3308 (depuis l'hôte)
-- **Database** : trello
-- **Username** : trello_user
-- **Password** : trello_password
+Default credentials:
+- **Host**: db (from containers) / localhost:3308 (from host)
+- **Database**: trello
+- **Username**: trello_user
+- **Password**: trello_password
 
-## 📄 Licence
+## 📄 License
 
 MIT License
