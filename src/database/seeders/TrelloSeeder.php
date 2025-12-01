@@ -14,14 +14,12 @@ class TrelloSeeder extends Seeder
      */
     public function run(): void
     {
-        // Create a demo board
         $board = Board::create([
             'name' => 'Projet Demo',
             'description' => 'Un exemple de board pour démontrer les fonctionnalités',
             'color' => '#0079bf',
         ]);
 
-        // Create lists
         $todoList = BoardList::create([
             'board_id' => $board->id,
             'name' => 'À faire',
@@ -40,7 +38,6 @@ class TrelloSeeder extends Seeder
             'position' => 2,
         ]);
 
-        // Create cards for "À faire"
         Card::create([
             'board_list_id' => $todoList->id,
             'title' => 'Configurer l\'environnement de développement',
@@ -73,7 +70,6 @@ class TrelloSeeder extends Seeder
             'due_date' => now()->addDays(3),
         ]);
 
-        // Create cards for "Terminé"
         Card::create([
             'board_list_id' => $doneList->id,
             'title' => 'Setup Docker',

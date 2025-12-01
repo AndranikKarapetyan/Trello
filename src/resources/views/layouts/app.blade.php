@@ -61,7 +61,6 @@
     </main>
 
     <script>
-        // CSRF Token for AJAX requests
         const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
     </script>
     @stack('scripts')

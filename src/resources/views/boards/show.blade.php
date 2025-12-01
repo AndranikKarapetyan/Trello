@@ -6,7 +6,6 @@
 
 @section('content')
 <div class="h-full flex flex-col" style="background-color: {{ $board->color }}20">
-    {{-- Board Header --}}
     <div class="flex items-center justify-between px-4 py-3 bg-black/10">
         <div class="flex items-center space-x-4">
             <h1 class="text-xl font-bold text-gray-800">{{ $board->name }}</h1>
@@ -29,12 +28,10 @@
         </div>
     </div>
 
-    {{-- Board Lists --}}
     <div class="flex-1 overflow-x-auto p-4">
         <div class="flex space-x-4 h-full" id="lists-container">
             @foreach($board->lists as $list)
                 <div class="flex-shrink-0 w-72 bg-gray-100 rounded-lg flex flex-col max-h-full" data-list-id="{{ $list->id }}">
-                    {{-- List Header --}}
                     <div class="p-3 flex items-center justify-between">
                         <h3 class="font-semibold text-gray-800">{{ $list->name }}</h3>
                         <div class="flex items-center space-x-1">
@@ -50,7 +47,6 @@
                         </div>
                     </div>
 
-                    {{-- Cards Container --}}
                     <div class="flex-1 overflow-y-auto px-3 pb-3 cards-container" data-list-id="{{ $list->id }}">
                         @foreach($list->cards as $card)
                             <div class="bg-white rounded-lg shadow-sm p-3 mb-2 cursor-pointer hover:bg-gray-50 card-item" 
@@ -72,7 +68,6 @@
                         @endforeach
                     </div>
 
-                    {{-- Add Card Form --}}
                     <div class="p-3 border-t border-gray-200">
                         <form action="{{ route('cards.store', $list) }}" method="POST" class="add-card-form">
                             @csrf
@@ -84,7 +79,6 @@
                 </div>
             @endforeach
 
-            {{-- Add List Form --}}
             <div class="flex-shrink-0 w-72">
                 <form action="{{ route('lists.store', $board) }}" method="POST" class="bg-gray-100/80 rounded-lg p-3">
                     @csrf
@@ -97,7 +91,6 @@
     </div>
 </div>
 
-{{-- Card Edit Modal --}}
 <div id="cardModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
     <div class="bg-white rounded-lg shadow-xl w-full max-w-lg mx-4">
         <form id="cardEditForm" method="POST">
@@ -158,7 +151,6 @@
     </div>
 </div>
 
-{{-- Delete Card Form (hidden) --}}
 <form id="deleteCardForm" method="POST" class="hidden">
     @csrf
     @method('DELETE')
@@ -169,7 +161,6 @@
 <script>
     let currentCardId = null;
 
-    // Initialize Sortable for cards
     document.querySelectorAll('.cards-container').forEach(container => {
         new Sortable(container, {
             group: 'cards',
@@ -197,7 +188,6 @@
         });
     });
 
-    // Card Modal Functions
     function openCardModal(cardId, title, description, color, dueDate) {
         currentCardId = cardId;
         document.getElementById('cardEditForm').action = `/cards/${cardId}`;
@@ -223,7 +213,6 @@
         }
     }
 
-    // Handle card edit form submission via AJAX
     document.getElementById('cardEditForm').addEventListener('submit', function(e) {
         e.preventDefault();
         const formData = new FormData(this);
@@ -245,7 +234,6 @@
         });
     });
 
-    // Close modal on outside click
     document.getElementById('cardModal').addEventListener('click', function(e) {
         if (e.target === this) {
             closeCardModal();
