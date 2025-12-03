@@ -1,6 +1,6 @@
 #!/bin/bash
 
-echo "🚀 Installation de l'application Trello Laravel..."
+echo "Installation de l'application Trello Laravel..."
 
 docker-compose up -d --build
 
